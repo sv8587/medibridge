@@ -69,7 +69,9 @@ const aiLimiter = rateLimit({
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 8 * 1024 * 1024 },
+  // Vercel Functions have a 4.5 MB request-body limit on Hobby. Keep
+  // prescription files below that limit to leave room for multipart overhead.
+  limits: { fileSize: 3 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     const allowed = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
     if (allowed.includes(file.mimetype)) {
@@ -2409,7 +2411,13 @@ async function start() {
   });
 }
 
-start().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+// Vercel imports the Express app as a serverless function. Local development
+// continues to start the persistent Express + Vite server as before.
+export default app;
+
+if (process.env['VERCEL'] !== '1') {
+  start().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}

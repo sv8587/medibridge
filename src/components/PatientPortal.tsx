@@ -230,6 +230,11 @@ export function PatientPortal() {
   const handleUploadRx = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedFile) return;
+    const maxUploadBytes = 3 * 1024 * 1024;
+    if (selectedFile.size > maxUploadBytes) {
+      showToast('err', 'Please choose a prescription file smaller than 3 MB for online upload.');
+      return;
+    }
     setUploading(true);
     try {
       const fd = new FormData();
@@ -724,7 +729,7 @@ export function PatientPortal() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#123D35] mb-1">Prescription File (JPG, PNG, WebP, PDF)</label>
+                    <label className="block text-xs font-semibold text-[#123D35] mb-1">Prescription File (JPG, PNG, WebP, PDF · max 3 MB)</label>
                     <input
                       type="file"
                       accept="image/jpeg,image/png,image/webp,application/pdf"
