@@ -4,7 +4,13 @@ const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
 
 function getSigningSecret(): string {
   const envSecret = process.env['SESSION_SECRET'];
-  return envSecret && envSecret.trim().length >= 16 ? envSecret.trim() : EPHEMERAL_FALLBACK_SECRET;
+  if (envSecret && envSecret.trim().length >= 32) return envSecret.trim();
+
+  if (process.env['NODE_ENV'] === 'production') {
+    throw new Error('SESSION_SECRET must be configured (at least 32 characters) in production.');
+  }
+
+  return EPHEMERAL_FALLBACK_SECRET;
 }
 
 export function hashPassword(password: string): string {
