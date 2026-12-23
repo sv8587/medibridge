@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-forest: #123D35;
+  --color-forest-deep: #0B2A24;
+  --color-sage: #E5F1E8;
+  --color-sage-border: #C8DCCD;
+  --color-cream: #F5E6C8;
+  --color-amber-warm: #D49A55;
+  --color-ink: #24332D;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: #24332D;
+    background-color: #F6F8F6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessibility: Large text mode */
+html.a11y-large-text {
+  font-size: 118%;
+}
+
+/* Accessibility: High contrast mode */
+html.a11y-high-contrast body {
+  background-color: #FFFFFF;
+  color: #0D1B17;
+}
+html.a11y-high-contrast .surface-card {
+  border-color: #123D35 !important;
+  box-shadow: none !important;
+}
+
+/* Print medication pack label */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-pack-label,
+  #printable-pack-label * {
+    visibility: visible;
+  }
+  #printable-pack-label {
+    position: fixed;
+    inset: 0;
+    background: white;
+    padding: 24px;
+    z-index: 9999;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

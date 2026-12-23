@@ -1,0 +1,6 @@
+{
+  "name": "MediBridge",
+  "description": "Hybrid rural healthcare platform connecting 10 km local dispensing stations, pharmacist-verified pre-sorted medication packs, a multilingual AI Care Copilot, and the family-doctor care loop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
