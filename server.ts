@@ -8,7 +8,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { createServer as createViteServer } from 'vite';
 
 import { db } from './src/db/index.ts';
 import {
@@ -2392,12 +2391,15 @@ app.patch('/api/admin/users/:id', requireAuth, requireRole('admin'), async (req:
 async function start() {
   const isProd = process.env['NODE_ENV'] === 'production';
   if (!isProd) {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
+  const { createServer: createViteServer } = await import('vite');
+
+  const vite = await createViteServer({
+    server: { middlewareMode: true },
+    appType: 'spa',
+  });
+
+  app.use(vite.middlewares);
+} else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
